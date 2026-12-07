@@ -16,9 +16,10 @@ def main():
     out = os.path.join(ROOT, 'build', 'host')
     os.makedirs(out, exist_ok=True)
     rc = 0
+    flags = ['-Dsection(name)=unused', '-D_FORTIFY_SOURCE=0'] if sys.platform == 'darwin' else []
     for tx in (0, 1):
         exe = os.path.join(out, 'radio_host_tx%d%s' % (tx, '.exe' if os.name == 'nt' else ''))
-        subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DRADIO_ENABLE_TX=%d' % tx,
+        subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DRADIO_ENABLE_TX=%d' % tx, *flags,
                         '-I', os.path.join(ROOT, 'tests', 'stubs'), '-I', os.path.join(ROOT, 'src'),
                         os.path.join(ROOT, 'tests', 'radio_host.c'), os.path.join(ROOT, 'src', 'radio', 'radio.c'), os.path.join(ROOT, 'src', 'radio', 'txlock.c'),
                         os.path.join(ROOT, 'src', 'variant', 'nrf.c'), os.path.join(ROOT, 'src', 'store', 'calib.c'), os.path.join(ROOT, 'src', 'store', 'channels.c'), os.path.join(ROOT, 'src', 'radio', 'tones.c'), os.path.join(ROOT, 'src', 'app', 'battery.c'), os.path.join(ROOT, 'src', 'radio', 'scan.c'), os.path.join(ROOT, 'src', 'radio', 'dualwatch.c'), os.path.join(ROOT, 'src', 'radio', 'vox.c'), os.path.join(ROOT, 'src', 'radio', 'dtmfseq.c'), os.path.join(ROOT, 'src', 'radio', 'ax25.c'), '-DCHANNELS_HOST_TEST',

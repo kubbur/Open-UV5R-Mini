@@ -7,6 +7,7 @@ The seam the two layer tests stub: neither rf_host nor radio_host can see the ot
 """
 import os
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -16,7 +17,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     env = dict(os.environ, TMPDIR=out, TEMP=out, TMP=out)
     exe = os.path.join(out, 'cw_chain_host.exe' if os.name == 'nt' else 'cw_chain_host')
-    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DRADIO_ENABLE_TX=1',
+    flags = ['-Dsection(name)=unused', '-D_FORTIFY_SOURCE=0'] if sys.platform == 'darwin' else []
+    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DRADIO_ENABLE_TX=1', *flags,
                         '-I', os.path.join(ROOT, 'tests', 'stubs'), '-I', os.path.join(ROOT, 'src'),
                         os.path.join(ROOT, 'tests', 'cw_chain_host.c'),
                         os.path.join(ROOT, 'src', 'app', 'rf.c'),

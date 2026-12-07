@@ -13,16 +13,19 @@ APP = os.path.join(APPS, 'morseapp')
 
 
 def main():
-    if not os.path.isfile(os.path.join(APP, 'cw.c')):
-        print('skip: no apps checkout at %s (set UV5R_APPS)' % APPS)
+    if not os.path.isfile(os.path.join(APP, 'cw_waterfall.c')):
+        print('skip: needs the MORSE 1.5 app checkout (set UV5R_APPS)')
         return 0
     os.makedirs(OUT, exist_ok=True)
     env = dict(os.environ, TMPDIR=OUT, TEMP=OUT, TMP=OUT)
     exe = os.path.join(OUT, 'cw_app_host.exe' if os.name == 'nt' else 'cw_app_host')
-    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
+    # The target's ELF sections and libc declarations are irrelevant to the Mac host model.
+    flags = ['-Dsection(name)=unused', '-D_FORTIFY_SOURCE=0'] if sys.platform == 'darwin' else []
+    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', *flags,
                         '-I', os.path.join(ROOT, 'src'), '-I', APP,
                         os.path.join(ROOT, 'tests', 'cw_app_host.c'),
-                        os.path.join(APP, 'cw.c'), os.path.join(APP, 'keyer.c'), '-o', exe],
+                        os.path.join(APP, 'morseapp.c'), os.path.join(APP, 'cw.c'),
+                        os.path.join(APP, 'cw_waterfall.c'), os.path.join(APP, 'keyer.c'), '-o', exe],
                        env=env, capture_output=True, text=True)
     if r.returncode:
         sys.stdout.write(r.stdout + r.stderr)

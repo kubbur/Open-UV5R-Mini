@@ -2,6 +2,8 @@
 
 What is written but nobody has tried on a radio yet, as of 2026-11-30. Tick a box when it works; write what happened next to it when it doesn't. How to flash, and the risks: [docs/TESTING.md](docs/TESTING.md).
 
+The NRFB CW2 and MORSE 1.5 build identities and verification results are in [docs/CW2.md](docs/CW2.md).
+
 Transmit tests: into a dummy load or on a band you may use, lowest power.
 
 ## 1. First: the new start-up (do this before anything else)
