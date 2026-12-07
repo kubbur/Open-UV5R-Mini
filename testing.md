@@ -243,6 +243,8 @@ Apps in the external flash (1.0.8). Keep the last cable-installable file at hand
 - \[ \] CW (MORSE → 5 → 1, a system with RF revision 2): PTT-A is a dit, PTT-B a dah, 7 flips iambic A/B, 8 swaps the
   paddles, UP/DOWN sets 5-40 WPM; every mark is a carrier on the channel's own frequency and power, the sidetone is
   heard on the speaker only, and between marks the receiver is back (QSK). 2 is local practice and never transmits
+- \[ \] MORSE 1.5 on CW3: compare short taps on both paddles in LOCAL, then QSK. Try 8 to swap the paddle mapping.
+  Hold a paddle through EXIT and verify that the radio stays in receive until a new voice PTT press.
 - \[ \] CW without a permit to transmit: a channel outside the amateur bands, a receive-only channel, an erased
   calibration endpoint (`NO CW: CALIB FF`), low battery and an open cable session (`SERIAL WAIT`) each refuse before a
   mark, and the screen says which; plugging the programming cable in during QSK stops it and the next mark needs both
