@@ -238,6 +238,7 @@ Apps in the external flash (1.0.8). Keep the last cable-installable file at hand
   frequency back (a tick that never returns needs the watchdog, DECISIONS 3)
 - \[ \] RF sidetone: the beep is heard and CANCEL stops it at once, with no click or held audio; the receive overlay
   refuses every mode but off, and off leaves the squelch as it was
+- \[ \] [External CW paddle](docs/CW-PADDLE.md): in LOCAL, verify dits, dahs, and squeeze through the built-in speaker.
 - \[ \] CW (MORSE → 5 → 1, a system with RF revision 2): PTT-A is a dit, PTT-B a dah, 7 flips iambic A/B, 8 swaps the
   paddles, UP/DOWN sets 5-40 WPM; every mark is a carrier on the channel's own frequency and power, the sidetone is
   heard on the speaker only, and between marks the receiver is back (QSK). 2 is local practice and never transmits

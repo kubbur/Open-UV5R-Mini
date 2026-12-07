@@ -156,6 +156,7 @@ Folder rules, naming and how assets are stored: **[docs/LAYOUT.md](docs/LAYOUT.m
 | --- | --- |
 | [ROADMAP](docs/ROADMAP.md) | What's done, what was tried on a radio, and what's next |
 | [RADIO](docs/RADIO.md) | Using the firmware: keys, menus, typing text, remote control from the PC |
+| [CW PADDLE](docs/CW-PADDLE.md) | Wire an external paddle and keep the built-in speaker |
 | [TESTING](docs/TESTING.md) | Flashing a radio safely, crashes, and getting back to stock |
 | [DUMP](docs/DUMP.md) | A full backup of your radio (flash dump) before you flash anything, step by step |
 | [BUILDING](docs/BUILDING.md) | Building the firmware and putting it on a radio: tools, commands, feature switches |
